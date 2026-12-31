@@ -1,0 +1,58 @@
+name: Build and release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDL2
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+      - name: Build
+        run: make
+      - name: Package
+        run: tar -czf chip8-linux.tar.gz chip8
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: chip8-linux.tar.gz
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDL2
+        run: brew install sdl2
+      - name: Build
+        run: make
+      - name: Package
+        run: tar -czf chip8-macos.tar.gz chip8
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: chip8-macos.tar.gz
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: make zip mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-SDL2
+      - name: Build
+        run: make
+      - name: Package
+        run: zip -j chip8-windows.zip chip8.exe /ucrt64/bin/SDL2.dll /ucrt64/bin/SDL3.dll /ucrt64/bin/libiconv-2.dll
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: chip8-windows.zip

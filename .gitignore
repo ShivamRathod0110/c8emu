@@ -1,0 +1,23 @@
+# Build output
+chip8
+chip8.exe
+chip8_debug
+chip8_debug.exe
+*.o
+*.dSYM/
+
+# Windows DLLs (shipped in the release zip, not in the repository)
+*.dll
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ROMs: only commit the test ROM
+roms/*
+!roms/test.ch8
+
+# Local copy of the ROM repository
+roms-source/
