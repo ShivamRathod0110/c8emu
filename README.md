@@ -23,7 +23,7 @@ build a chip8 emulator in c. chip8 is a tiny virtual machine from the 70s, so it
 
 needs a c compiler, make, and sdl2.
 
-linux:
+linux(unverified and suggested by AI):
 
 ```bash
 sudo apt install build-essential libsdl2-dev
@@ -31,7 +31,7 @@ make
 ./chip8 roms/test.ch8
 ```
 
-mac:
+mac(unverified and suggested by AI):
 
 ```bash
 brew install sdl2
